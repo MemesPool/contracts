@@ -21,3 +21,13 @@ jobs:
       - run: forge test
         env:
           FORK_TESTS: "false"
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No em dashes in Markdown or YAML
+        run: |
+          if grep -rIl --include='*.md' --include='*.yml' --include='*.json' $'\xe2\x80\x94' . --exclude-dir=.git --exclude-dir=lib --exclude-dir=out --exclude-dir=cache; then
+            echo "em dash found in the files above"
+            exit 1
+          fi

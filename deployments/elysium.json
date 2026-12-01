@@ -1,0 +1,8 @@
+{
+  "chainId": 99901,
+  "network": "Elysium",
+  "date": "2026-12-01",
+  "FeeTierHook": "0x24DB6c3058E518Df626d07A79d7707Cbd804e000",
+  "LaunchStageVerifier": "0xaB249c3bf80027139f5318350E9bC6d33f12D7f3",
+  "PoolRepricer": null
+}
