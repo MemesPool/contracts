@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Init nested submodules
+        run: |
+          git -C lib/v4-periphery submodule update --init lib/permit2 lib/v4-core
+          git -C lib/v4-periphery/lib/v4-core submodule update --init lib/solmate
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge build
+      - run: forge test
+        env:
+          FORK_TESTS: "false"
