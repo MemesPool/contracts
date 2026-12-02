@@ -158,8 +158,9 @@ path that bypasses the gate. An invariant test checks that every key that was in
   at risk unless they choose to LP in that pool.
 - A malicious verifier could approve wrong tokens or deny opens. It cannot move funds. It is called with a gas cap and
   `staticcall`.
-- `renounceOwnership` (inherited) still works. After it, pair assets, grid, verifier and rescue are frozen. Listers keep
-  their role.
+- `renounceOwnership` is disabled on all three contracts (`Rescuable`). It reverts with `RenounceDisabled`, so the
+  owner role cannot be dropped by accident and pair assets, grid, verifier and rescue cannot be frozen that way. Ownership
+  moves only through the two-step `transferOwnership` and `acceptOwnership`.
 - `PoolRepricer` holds no balance between transactions. It only moves the caller's own funds, inside the caller's
   limits.
 
