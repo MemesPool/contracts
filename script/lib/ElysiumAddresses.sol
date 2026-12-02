@@ -6,7 +6,7 @@ pragma solidity 0.8.26;
 library ElysiumAddresses {
     uint256 internal constant CHAIN_ID = 99901;
 
-    // Official Uniswap v4 deployment (same addresses the sibling Mevora project uses on this chain)
+    // Official Uniswap v4 deployment
     address internal constant POOL_MANAGER = 0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1;
     address internal constant POSITION_MANAGER = 0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518;
     address internal constant UNIVERSAL_ROUTER = 0x1B341FDD55d56F8E08409A2C25DDFad93Eb03C1a;
