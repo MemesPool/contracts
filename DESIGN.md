@@ -1,6 +1,9 @@
 # Design: fee-tier pools for migrated launchpad tokens on Elysium
 
-Status: built and tested (offline and on an Elysium fork). **Nothing has been deployed or broadcast.**
+Status: built, tested (offline and on an Elysium fork) and **deployed on Elysium (chain id 99901) on 2026-12-01**.
+`LaunchStageVerifier` is at `0xaB249c3bf80027139f5318350E9bC6d33f12D7f3` and `FeeTierHook` is at
+`0x24DB6c3058E518Df626d07A79d7707Cbd804e000`. Both are verified on Sourcify and listed in
+`deployments/elysium.json`. `PoolRepricer` is not deployed (see 6.2).
 
 ## 1. What it is
 
@@ -192,8 +195,8 @@ reprice it.
 
 ## 7. Frontend integration notes (for later)
 
-Addresses: section 2, plus the deployed `FeeTierHook`, `LaunchStageVerifier` and `PoolRepricer` (unknown until
-deployed).
+Addresses: section 2, plus the deployed `FeeTierHook` and `LaunchStageVerifier` (see the status line at the top and
+`deployments/elysium.json`). `PoolRepricer` is not deployed.
 
 **Build a key**: `hook.buildPoolKey(token, pair, feePips)`, or locally: sort the currencies, `fee = feePips`,
 `tickSpacing = feePips / 50`, `hooks = hook`. `poolId = keccak256(abi.encode(key))`. Preflight with
@@ -242,14 +245,15 @@ with `isEligible`.
 
 Bytecode: FeeTierHook 13.6 kB, LaunchStageVerifier 4.7 kB, PoolRepricer 6.7 kB (all well under 24 kB).
 
-## 9. Deploy notes (not executed)
+## 9. Deploy notes
 
 `script/Deploy.s.sol` deploys the verifier (CREATE), then mines the hook salt for the 0x4e59 factory against the actual
 init code, then deploys the hook and the optional repricer. Pair assets and the fee grid are constructor arguments, so
 the hook is fully configured even when `OWNER != DEPLOYER`; the owner only adds listers and listings afterwards. The
 hook's init code embeds `OWNER` and the verifier address, and the verifier address depends on `DEPLOYER` and its nonce.
 **Any simulated hook address is therefore provisional.** The script re-mines at run time and checks for drift. The
-dry run against live Elysium succeeded; its addresses are throwaway.
+dry run against live Elysium succeeded; its addresses were throwaway. The real deployment ran on 2026-12-01 with the
+addresses given in the status line at the top.
 
 ## Decision 2026-12-01: no PoolRepricer
 PoolRepricer is not deployed (DEPLOY_REPRICER=false). Squatted pools are handled in the frontend at wiring time: before opening or adding liquidity, read the pool state (StateView). If the pool already exists and its price deviates from the intended price beyond a small tolerance, block the action and show a clear message. Always pass tight amount0Max/amount1Max on mint so a moved price reverts.
