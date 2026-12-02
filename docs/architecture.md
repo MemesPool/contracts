@@ -2,7 +2,7 @@
 
 Memes Pool is two small contracts next to an unmodified Uniswap v4 deployment on Elysium (chain id 99901). The formal rules are in the [protocol spec](https://github.com/MemesPool/protocol-spec). This page explains how the code fits together.
 
-The contracts are **unaudited**.
+The contracts have an [internal security review](https://github.com/MemesPool/audits) and no third-party audit yet.
 
 ## Contracts
 

@@ -1,6 +1,6 @@
 # Trust model
 
-What you trust when you use a Memes Pool pool, what the admin can and cannot do, and what can go wrong. The contracts are **unaudited**.
+What you trust when you use a Memes Pool pool, what the admin can and cannot do, and what can go wrong. The contracts have an [internal security review](https://github.com/MemesPool/audits) and no third-party audit yet.
 
 ## Roles
 
@@ -43,7 +43,7 @@ The hook proves a pool was valid when it was created: static fee on the grid, ma
 | **Uniswap protocol fee.** Uniswap governance controls a v4 protocol fee on pools | The fork tests assert it is zero at the pinned test block. Memes Pool does not control it. If it is turned on, LPs earn the fee minus that share |
 | **Launchpad holder rewards.** The launchpad token excludes the PoolManager from holder rewards | The token side of a position earns no holder rewards while it is in a pool. Nothing gets stuck |
 | **Owner key.** One account holds every admin power | It cannot touch existing pools or LP funds. It could pause new pools, change rules for future pools or list bad tokens. A multisig is a possible future change |
-| **Bugs.** The code is unaudited | Unit, fuzz, invariant and fork tests exist. They are not an audit |
+| **Bugs.** The code has an internal review only, no third-party audit | Unit, fuzz, invariant and fork tests exist. They are not an audit |
 
 ## Verify, do not trust
 

@@ -1,6 +1,6 @@
 # Integration guide
 
-How to open a pool, seed it with liquidity, and manage a position, using the Uniswap v4 PositionManager on Elysium. The contracts are **unaudited**. Check every transaction before you sign it.
+How to open a pool, seed it with liquidity, and manage a position, using the Uniswap v4 PositionManager on Elysium. The contracts have an [internal security review](https://github.com/MemesPool/audits) and no third-party audit yet. Check every transaction before you sign it.
 
 Addresses are in [architecture.md](architecture.md). The [SDK](https://github.com/MemesPool/sdk) builds all of the encodings below, and the Foundry fork tests (`test/fork/ForkBase.sol`) run them against the real deployment.
 

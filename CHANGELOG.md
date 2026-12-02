@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation now links the internal security review in MemesPool/audits and states that there is no third-party audit yet. DESIGN.md is updated for the deployment, the disabled renounce and the unused PoolRepricer.
+
 ### Added
 
 - Live smoke test of `FeeTierHook` on Elysium (open, mint, swap, collect, remove, burn), driver in `live/smoke.mjs`, results in `deployments/elysium-smoketest-2026-12-02.json`.
@@ -13,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.0.0] - 2026-12-01
 
-First release. Deployed on Elysium mainnet (chain id 99901). Unaudited.
+First release. Deployed on Elysium mainnet (chain id 99901).
 
 ### Added
 

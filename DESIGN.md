@@ -199,7 +199,7 @@ it is optional periphery and is not part of the deployment.
 - **Core protocol fee**: Uniswap governance could turn on a v4 protocol fee on Elysium. It is 0 on our pools at the
   pinned block (asserted on the fork). If it is ever turned on, LPs earn the fee minus that cut. This contract does not
   control it.
-- **Not audited.** Get an independent review before real money goes in.
+- **Internal review only.** The contracts have an internal security review, published at [https://github.com/MemesPool/audits](https://github.com/MemesPool/audits). It found no Critical or High issues. There is no third-party audit yet, so the usual caution applies before real money goes in.
 
 ## 7. Frontend integration notes (for later)
 

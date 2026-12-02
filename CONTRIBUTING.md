@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking a look. The contracts are small and unaudited, so careful review and good tests are the most useful contributions.
+Thanks for taking a look. The contracts are small and have only an internal review, so careful review and good tests are the most useful contributions.
 
 ## Ways to contribute
 

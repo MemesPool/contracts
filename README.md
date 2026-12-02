@@ -11,7 +11,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-e2705a"></a>
   <a href="https://github.com/MemesPool/contracts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MemesPool/contracts/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://elysium.kinetiq.xyz"><img alt="Chain: Elysium 99901" src="https://img.shields.io/badge/chain-Elysium%2099901-e2705a"></a>
-  <img alt="Unaudited" src="https://img.shields.io/badge/audit-none-e2705a">
+  <a href="https://github.com/MemesPool/audits"><img alt="Internal review" src="https://img.shields.io/badge/audit-internal%20review-e2705a"></a>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ Fees run from 0.3% to 3.0% in 0.1% steps, 28 tiers in total. Tick spacing is der
 
 ## Deployments
 
-Elysium mainnet, chain id 99901. **Unaudited.**
+Elysium mainnet, chain id 99901. Internally reviewed ([audits](https://github.com/MemesPool/audits)), no third-party audit yet.
 
 | Contract | Address |
 | --- | --- |
@@ -114,7 +114,7 @@ Fork suites read `ELYSIUM_RPC_URL` (see `.env.example`) and are skipped if the R
 
 ## Status and security
 
-These contracts are **unaudited** and deployed on Elysium mainnet. Do not put in funds you cannot afford to lose. The tests are not a substitute for an audit.
+These contracts have an internal security review, published in [MemesPool/audits](https://github.com/MemesPool/audits). There is no third-party audit yet. They are deployed on Elysium mainnet, so do not put in funds you cannot afford to lose. The tests are not a substitute for an independent audit.
 
 To report a vulnerability, send a direct message to [@memespoolHQ](https://x.com/memespoolHQ) on X. See [SECURITY.md](SECURITY.md). Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md), and [CONTRIBUTING.md](CONTRIBUTING.md) explains how to contribute.
 

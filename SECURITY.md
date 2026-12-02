@@ -2,7 +2,7 @@
 
 ## Status
 
-The contracts in this repository are deployed on Elysium mainnet (chain id 99901) and are **unaudited**. Security review is very welcome.
+The contracts in this repository are deployed on Elysium mainnet (chain id 99901) and have an internal security review ([MemesPool/audits](https://github.com/MemesPool/audits)) and no third-party audit yet. Security review is very welcome.
 
 ## What to report
 
