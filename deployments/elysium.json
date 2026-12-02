@@ -4,5 +4,26 @@
   "date": "2026-12-01",
   "FeeTierHook": "0x24DB6c3058E518Df626d07A79d7707Cbd804e000",
   "LaunchStageVerifier": "0xaB249c3bf80027139f5318350E9bC6d33f12D7f3",
-  "PoolRepricer": null
+  "PoolRepricer": null,
+  "explorer": {
+    "official": {
+      "name": "Elysium Explorer",
+      "base": "https://elysium.kinetiq.xyz",
+      "verified": false,
+      "note": "host is behind a Vercel bot challenge (HTTP 429), so no programmatic Blockscout v2 verification was possible; submit manually in a browser if wanted",
+      "hook": "https://elysium.kinetiq.xyz/address/0x24DB6c3058E518Df626d07A79d7707Cbd804e000",
+      "verifier": "https://elysium.kinetiq.xyz/address/0xaB249c3bf80027139f5318350E9bC6d33f12D7f3"
+    },
+    "sourcify": {
+      "verified": true,
+      "chainId": 99901,
+      "compiler": "0.8.26",
+      "match": "match (runtime)",
+      "hook": "https://repo.sourcify.dev/99901/0x24DB6c3058E518Df626d07A79d7707Cbd804e000",
+      "verifier": "https://repo.sourcify.dev/99901/0xaB249c3bf80027139f5318350E9bC6d33f12D7f3",
+      "api": "https://sourcify.dev/server/v2/contract/99901/<address>"
+    },
+    "bytecodeCheck": "local forge build runtime bytecode equals on-chain runtime bytecode for both contracts (immutables masked)",
+    "verifiedOn": "2026-12-02"
+  }
 }

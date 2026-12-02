@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Live smoke test of `FeeTierHook` on Elysium (open, mint, swap, collect, remove, burn), driver in `live/smoke.mjs`, results in `deployments/elysium-smoketest-2026-12-02.json`.
+- Sourcify verification links for the hook and the verifier in `deployments/elysium.json`.
 
 ## [1.0.0] - 2026-12-01
 
