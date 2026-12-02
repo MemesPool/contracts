@@ -19,7 +19,7 @@ through the PoolManager.
 | --- | --- | --- |
 | `FeeTierHook` | Gating hook (`beforeInitialize` only) plus the on-chain registry and views | CREATE2 through `0x4e59…956C`, salt mined so the address ends in exactly flag `0x2000` |
 | `LaunchStageVerifier` | Trustless "is this a graduated launchpad token" check, plugged into the hook | CREATE |
-| `PoolRepricer` | Optional periphery that fixes squatted empty pools (see 6.2) | CREATE |
+| `PoolRepricer` | Optional periphery that fixes squatted empty pools (see 6.2). **Not deployed.** | CREATE |
 | `Rescuable` (abstract) | Ownable2Step, `receive()`, `emergencyWithdrawEth/ERC20/ERC721` | base of all three |
 
 Sources have no comments by design. This document is their documentation.
@@ -174,14 +174,21 @@ always send tight `amount0Max` / `amount1Max` (slippage) on `MINT_POSITION`. Wit
 the mint revert with no loss. This is tested on the fork.
 
 ### 6.2 Squatting
-Anyone can initialize a compliant key first at a bad price, which is a DoS on that tier. If the pool has no liquidity,
-**`PoolRepricer.reprice(key, target, maxIn=1, recipient, deadline)`** moves the price to the target for free: a swap
-against zero liquidity costs nothing. The repricer pays the input from the caller (ERC20 `transferFrom`, or native
-`msg.value` with the excess refunded) and reverts unless the price lands exactly on `target`. After that, open normally.
-If the squatter also added dust liquidity, the repricer trades through it; moving a mispriced pool to the fair price is
-an arbitrage in the caller's favour. Both cases are tested (offline, and on the fork against the real PoolManager). The
-frontend should check `StateView.getSlot0(poolId)` before opening. A non-zero price means the pool exists: use it or
-reprice it.
+Anyone can initialize a compliant key first at a bad price, which is a DoS on that tier. `PoolRepricer` was written to
+fix this, but it is **not deployed** (`DEPLOY_REPRICER=false`, see the decision at the end of this document). The
+mitigation in the live system has three parts:
+
+- **The app's price guard.** Before opening a pool or adding liquidity, the app reads `StateView.getSlot0(poolId)`. A
+  non-zero price means the pool already exists. If its price deviates from the intended price beyond a small tolerance,
+  the app blocks the action and shows a message.
+- **LP amount limits.** Every mint and increase passes tight `amount0Max` / `amount1Max`, so a price that moved under the
+  LP makes the transaction revert with no loss (see 6.1).
+- **Repair by a price-limited swap.** A squatted pool with no liquidity can be repaired without any extra contract. A swap
+  against zero liquidity costs nothing, so a swap with a `sqrtPriceLimitX96` set to the target moves the price there. If
+  the squatter also added dust liquidity, the swap trades through it, which is an arbitrage in the caller's favour.
+
+`PoolRepricer` remains in the repository and is tested (offline, and on the fork against the real PoolManager), but
+it is optional periphery and is not part of the deployment.
 
 ### 6.3 Other risks
 - **Token behaviour**: fee-on-transfer or rebasing tokens break LP accounting in any v4 pool. Launchpad tokens have no
