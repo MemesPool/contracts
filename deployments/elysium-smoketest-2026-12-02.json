@@ -1,0 +1,300 @@
+{
+  "network": "Elysium",
+  "chainId": 99901,
+  "date": "2026-12-02",
+  "dryRun": false,
+  "wallet": "0xFa6727F6f376a522d0F717b634E2b4673E7C20C6",
+  "hook": "0x24DB6c3058E518Df626d07A79d7707Cbd804e000",
+  "pair": "HYPE/MONTRA",
+  "fee": 4000,
+  "tickSpacing": 80,
+  "poolId": "0x3a97684a44d4bbb694bd57e953a4bf730129c33d26013ce3e95d7a3954838ac6",
+  "caps": {
+    "valueHYPE": "0.02",
+    "gasHYPE": "0.01"
+  },
+  "steps": [
+    {
+      "label": "1 buy MONTRA (plain 1% pool)",
+      "to": "0x1B341FDD55d56F8E08409A2C25DDFad93Eb03C1a",
+      "valueHYPE": "0.0056",
+      "gasLimit": "173532",
+      "maxFeePerGasGwei": 0.60072,
+      "txHash": "0xb429d6c62cb7a5d3a27b5631dd9ff250626e7a4d0383989e0c34bd029606d3d6",
+      "status": "success",
+      "block": "15274314",
+      "gasUsed": "135462",
+      "effectiveGasPriceGwei": 0.50035,
+      "gasCostHYPE": "0.0000677784117"
+    },
+    {
+      "label": "2a MONTRA.approve(Permit2)",
+      "to": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
+      "valueHYPE": "0",
+      "gasLimit": "61341",
+      "maxFeePerGasGwei": 0.60102,
+      "txHash": "0x5c1852547fabfc33f6ba664ea9a78ba7c787ba5cc6ad96d18824b2de19d1cef8",
+      "status": "success",
+      "block": "15274337",
+      "gasUsed": "48686",
+      "effectiveGasPriceGwei": 0.5005,
+      "gasCostHYPE": "0.000024367343"
+    },
+    {
+      "label": "2b Permit2.approve(MONTRA->PositionManager)",
+      "to": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "valueHYPE": "0",
+      "gasLimit": "60043",
+      "maxFeePerGasGwei": 0.60096,
+      "txHash": "0x0204b9bf998492ae9b86570196b1b8784bd3d3dc6c423c6fc7ebacaf0dd6cde3",
+      "status": "success",
+      "block": "15274355",
+      "gasUsed": "47650",
+      "effectiveGasPriceGwei": 0.5002,
+      "gasCostHYPE": "0.00002383453"
+    },
+    {
+      "label": "3 open pool via hook + mint full-range position",
+      "to": "0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518",
+      "valueHYPE": "0.005149999999999998",
+      "gasLimit": "805827",
+      "maxFeePerGasGwei": 0.6,
+      "txHash": "0xa05aba57c137e029f95cf92cd3314785f97609caa0dc4e934ee4ca556e5cf5eb",
+      "status": "success",
+      "block": "15274377",
+      "gasUsed": "627371",
+      "effectiveGasPriceGwei": 0.50045,
+      "gasCostHYPE": "0.00031396781695"
+    },
+    {
+      "label": "4 tiny swap HYPE->MONTRA in our pool",
+      "to": "0x1B341FDD55d56F8E08409A2C25DDFad93Eb03C1a",
+      "valueHYPE": "0.0001",
+      "gasLimit": "170333",
+      "maxFeePerGasGwei": 0.60126,
+      "txHash": "0x265a217e193295f5edeb9f9dfc81d31451f3aba12b29df3b702b202c926c59b4",
+      "status": "success",
+      "block": "15274448",
+      "gasUsed": "134036",
+      "effectiveGasPriceGwei": 0.5008,
+      "gasCostHYPE": "0.0000671252288"
+    },
+    {
+      "label": "5 collect fees",
+      "to": "0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518",
+      "valueHYPE": "0",
+      "gasLimit": "142143",
+      "maxFeePerGasGwei": 0.60042,
+      "txHash": "0x7e1b85b128e8ce8a5f293fffb32c69cd44d0d2a7a98ea1919431cbca544f26f2",
+      "status": "success",
+      "block": "15274474",
+      "gasUsed": "111662",
+      "effectiveGasPriceGwei": 0.5001,
+      "gasCostHYPE": "0.0000558421662"
+    },
+    {
+      "label": "6 remove all liquidity",
+      "to": "0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518",
+      "valueHYPE": "0",
+      "gasLimit": "193580",
+      "maxFeePerGasGwei": 0.60006,
+      "txHash": "0xf05cb5d9720fd5a37179f931a0296955c5758aa827bfd49865d6b9abece8e85f",
+      "status": "success",
+      "block": "15274508",
+      "gasUsed": "123410",
+      "effectiveGasPriceGwei": 0.50045,
+      "gasCostHYPE": "0.0000617605345"
+    },
+    {
+      "label": "7 burn position NFT",
+      "to": "0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518",
+      "valueHYPE": "0",
+      "gasLimit": "86437",
+      "maxFeePerGasGwei": 0.6,
+      "txHash": "0x4ec9ffa1221136f8b2a5cfe383f1006a82522e6c782a0838f10399835e35be47",
+      "status": "success",
+      "block": "15274538",
+      "gasUsed": "55160",
+      "effectiveGasPriceGwei": 0.5006,
+      "gasCostHYPE": "0.000027613096"
+    },
+    {
+      "label": "8a MONTRA.approve(Permit2, 0)",
+      "to": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
+      "valueHYPE": "0",
+      "gasLimit": "39922",
+      "maxFeePerGasGwei": 0.6012,
+      "txHash": "0xd20bcc9640dfc24d88545c8126fe5385a536b7d5a7b7f71b40ff1f70dae2c724",
+      "status": "success",
+      "block": "15274557",
+      "gasUsed": "26690",
+      "effectiveGasPriceGwei": 0.50095,
+      "gasCostHYPE": "0.0000133703555"
+    },
+    {
+      "label": "8b Permit2.approve(MONTRA->PositionManager, 0)",
+      "to": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "valueHYPE": "0",
+      "gasLimit": "38433",
+      "maxFeePerGasGwei": 0.60042,
+      "txHash": "0x648778b033d50d304eaa0c50da349b97064777149b90f700ddf546da57138a1b",
+      "status": "success",
+      "block": "15274574",
+      "gasUsed": "30396",
+      "effectiveGasPriceGwei": 0.50025,
+      "gasCostHYPE": "0.000015205599"
+    }
+  ],
+  "balancesBefore": {
+    "hypeWei": "2085737728425698979",
+    "montraWei": "0"
+  },
+  "preflight": {
+    "checkKey": {
+      "ok": true,
+      "token": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
+      "pair": "0x0000000000000000000000000000000000000000"
+    },
+    "tierNote": "no HYPE/MONTRA pool exists at fee 4000 (any hook); FeeTierHook has 0 pools"
+  },
+  "priceReference": {
+    "pool": "0x7770161dc0971235a9f2eb4c75e287174161f981c7830c5b71055635be6b5a77",
+    "tick": 79366,
+    "sqrtPriceX96": "4190043257380126639288749634051",
+    "liquidity": "17946129700180721699022",
+    "montraPerHype": 2796.721721435828,
+    "plainPoolTick": 79345,
+    "crossRouteMontraPerHype": 2779.7144940596736,
+    "note": "deepest existing HYPE/MONTRA pool; cross-checked against MONTRA/KNTQ (stage-4 launch pool) x HYPE/KNTQ"
+  },
+  "open": {
+    "sqrtPriceX96": "4190043257380126639288749634051",
+    "tickLower": -887200,
+    "tickUpper": 887200,
+    "liquidity": "264428905354566693",
+    "hypeMaxWei": "5149999999999998",
+    "montraMaxWei": "14404065073324964282",
+    "expectedTokenId": "259879"
+  },
+  "afterOpen": {
+    "tokenId": "259879",
+    "registered": true,
+    "poolCount": "1",
+    "record": {
+      "token": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
+      "openedAt": 1796202913,
+      "fee": 4000,
+      "tickSpacing": 80,
+      "exists": true,
+      "pair": "0x0000000000000000000000000000000000000000",
+      "initializer": "0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518"
+    },
+    "tokenPoolIds": [
+      "0x3a97684a44d4bbb694bd57e953a4bf730129c33d26013ce3e95d7a3954838ac6"
+    ],
+    "slot0Tick": 79366,
+    "poolLiquidity": "264428905354566693",
+    "positionLiquidity": "264428905354566693",
+    "owner": "0xFa6727F6f376a522d0F717b634E2b4673E7C20C6",
+    "balances": {
+      "hypeWei": "2074707780324048979",
+      "montraWei": "1487783838558442909"
+    }
+  },
+  "afterSwap": {
+    "quoteOutMontraWei": "273131051074854231",
+    "expectedFeeWei": "400000000000",
+    "feeGrowthGlobal0": {
+      "before": "0",
+      "after": "514743070867629380393001486797072"
+    }
+  },
+  "fees": {
+    "collectedHypeWei": "399999999999",
+    "collectedMontraWei": "0",
+    "expectedHypeWei": "400000000000"
+  },
+  "afterRemove": {
+    "returnedHypeWei": "5099599999999999",
+    "returnedMontraWei": "13711398146328023712",
+    "positionLiquidity": "0",
+    "poolLiquidity": "0"
+  },
+  "afterBurn": {
+    "nftBurned": true
+  },
+  "balancesAfter": {
+    "hypeWei": "2079466863344048977",
+    "montraWei": "15472313035961320852"
+  },
+  "accounting": {
+    "gasSpentHypeWei": "670865081650000",
+    "grossValueSentHypeWei": "10849999999999998",
+    "walletHypeDeltaWei": "-6270865081650002",
+    "montraResidualWei": "15472313035961320852",
+    "montraResidualApproxHype": "0.005532",
+    "note": "burned = gas + buy-side pool fee/slippage + (our swap fee goes to our own position, net ~0). cycling = capital returned as HYPE and MONTRA."
+  },
+  "summary": {
+    "result": "success: opened via FeeTierHook, minted, swapped, collected, removed, burned, allowances reset; all within caps",
+    "burnedHYPE": {
+      "gas": 0.000670865,
+      "buyFrictionFeeAndImpact": 6.7697e-05,
+      "total": 0.000738562,
+      "note": "our own swap fee (4e11 wei) was paid to our own position and collected back, net zero"
+    },
+    "cyclingCapital": {
+      "grossHypeSent": "10849999999999998",
+      "note": "0.0056 HYPE bought 15.4723 MONTRA (kept, ~0.005532 HYPE at reference price); 0.0051 HYPE of LP + 13.7114 MONTRA returned on removal; 0.0001 HYPE swap"
+    },
+    "residualsInWallet": {
+      "montra": 15.47231303596132,
+      "montraApproxHype": 0.005532,
+      "hypeBefore": "2085737728425698979",
+      "hypeAfter": "2079466863344048977"
+    },
+    "tierChoice": "fee 4000 (0.40%), tickSpacing 80; no HYPE/MONTRA pool at this fee exists with any hook",
+    "steps": [
+      [
+        "1 buy MONTRA (plain 1% pool)",
+        "0xb429d6c62cb7a5d3a27b5631dd9ff250626e7a4d0383989e0c34bd029606d3d6"
+      ],
+      [
+        "2a MONTRA.approve(Permit2)",
+        "0x5c1852547fabfc33f6ba664ea9a78ba7c787ba5cc6ad96d18824b2de19d1cef8"
+      ],
+      [
+        "2b Permit2.approve(MONTRA->PositionManager)",
+        "0x0204b9bf998492ae9b86570196b1b8784bd3d3dc6c423c6fc7ebacaf0dd6cde3"
+      ],
+      [
+        "3 open pool via hook + mint full-range position",
+        "0xa05aba57c137e029f95cf92cd3314785f97609caa0dc4e934ee4ca556e5cf5eb"
+      ],
+      [
+        "4 tiny swap HYPE->MONTRA in our pool",
+        "0x265a217e193295f5edeb9f9dfc81d31451f3aba12b29df3b702b202c926c59b4"
+      ],
+      [
+        "5 collect fees",
+        "0x7e1b85b128e8ce8a5f293fffb32c69cd44d0d2a7a98ea1919431cbca544f26f2"
+      ],
+      [
+        "6 remove all liquidity",
+        "0xf05cb5d9720fd5a37179f931a0296955c5758aa827bfd49865d6b9abece8e85f"
+      ],
+      [
+        "7 burn position NFT",
+        "0x4ec9ffa1221136f8b2a5cfe383f1006a82522e6c782a0838f10399835e35be47"
+      ],
+      [
+        "8a MONTRA.approve(Permit2, 0)",
+        "0xd20bcc9640dfc24d88545c8126fe5385a536b7d5a7b7f71b40ff1f70dae2c724"
+      ],
+      [
+        "8b Permit2.approve(MONTRA->PositionManager, 0)",
+        "0x648778b033d50d304eaa0c50da349b97064777149b90f700ddf546da57138a1b"
+      ]
+    ]
+  }
+}
